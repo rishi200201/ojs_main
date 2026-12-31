@@ -3,9 +3,9 @@ set -euo pipefail
 
 PORT="${PORT:-8080}"
 
-# Bind Apache dynamically to Railway's injected $PORT
-sed -i "s/Listen 80/Listen ${PORT}/" /etc/apache2/ports.conf
-sed -i "s/<VirtualHost \*:8080>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
+# Bind Apache dynamically to Railway's injected $PORT (idempotent across restarts)
+sed -i -E "s/^Listen [0-9]+/Listen ${PORT}/" /etc/apache2/ports.conf
+sed -i -E "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
 
 # Read database connection vars (supports both Railway MySQL/MariaDB plugin vars and custom DB_* vars)
 DB_HOST="${DB_HOST:-${MYSQLHOST:-127.0.0.1}}"
