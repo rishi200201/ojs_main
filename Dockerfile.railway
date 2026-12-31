@@ -61,7 +61,8 @@ RUN { \
     echo '    MaxConnectionsPerChild 300'; \
     echo '</IfModule>'; \
     } > /etc/apache2/conf-available/mpm-railway.conf \
-    && a2enconf mpm-railway
+    && a2enconf mpm-railway \
+    && sed -i 's/^ServerTokens .*/ServerTokens Prod/' /etc/apache2/conf-available/security.conf
 
 # Copy Apache VirtualHost & startup script
 COPY deploy/railway/apache-ojs.conf /etc/apache2/sites-available/000-default.conf
