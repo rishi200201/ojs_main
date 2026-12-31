@@ -63,9 +63,10 @@ RUN { \
     } > /etc/apache2/conf-available/mpm-railway.conf \
     && a2enconf mpm-railway
 
-# Copy Apache VirtualHost & startup script
+# Copy Apache VirtualHost & startup scripts
 COPY deploy/railway/apache-ojs.conf /etc/apache2/sites-available/000-default.conf
 COPY deploy/railway/railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
+COPY deploy/railway/bootstrap-bjisa.php /usr/local/bin/bootstrap-bjisa.php
 RUN chmod +x /usr/local/bin/railway-entrypoint.sh
 
 # Copy OJS 3.5.0-7 + BJISA v3.0.0 child theme

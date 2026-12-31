@@ -60,18 +60,22 @@ else
   REQUIRE_VALIDATION="${REQUIRE_VALIDATION:-Off}"
 fi
 
-INSTALLED="${OJS_INSTALLED:-On}"
 COOKIE_ENCRYPTION="${COOKIE_ENCRYPTION:-On}"
 
-# Generate /var/www/html/config.inc.php cleanly from environment variables
-cat > /var/www/html/config.inc.php <<EOF
+write_config() {
+  local INST_FLAG="$1"
+  local SSL_FLAG="${2:-$FORCE_SSL}"
+  local COOKIE_ENC_FLAG="${3:-$COOKIE_ENCRYPTION}"
+  local URL_VAL="${4:-$APP_URL}"
+  local HOSTS_VAL="${5:-$ALLOWED_HOSTS}"
+  cat > /var/www/html/config.inc.php <<EOF
 ; <?php exit; // DO NOT DELETE?>
 ; Auto-generated at startup from Railway environment variables
 
 [general]
 app_key = "${APP_KEY}"
-installed = ${INSTALLED}
-base_url = "${APP_URL}"
+installed = ${INST_FLAG}
+base_url = "${URL_VAL}"
 strict = Off
 session_cookie_name = OJSSID
 session_lifetime = 7
@@ -84,7 +88,7 @@ datetime_format_long = "F j, Y - h:i A"
 time_format = "h:i A"
 allow_url_fopen = Off
 restful_urls = Off
-allowed_hosts = '${ALLOWED_HOSTS}'
+allowed_hosts = '${HOSTS_VAL}'
 trust_x_forwarded_for = On
 show_upgrade_warning = On
 enable_minified = On
@@ -122,9 +126,9 @@ umask = 0022
 
 [security]
 cipher = aes-256-cbc
-cookie_encryption = ${COOKIE_ENCRYPTION}
-force_ssl = ${FORCE_SSL}
-force_login_ssl = ${FORCE_SSL}
+cookie_encryption = ${COOKIE_ENC_FLAG}
+force_ssl = ${SSL_FLAG}
+force_login_ssl = ${SSL_FLAG}
 session_check_ip = Off
 session_expire_on_close = Off
 remember_me_lifetime = 30
@@ -202,8 +206,11 @@ scheduled_tasks_report_error_only = On
 [invitations]
 expiration_days = 3
 EOF
+  chown www-data:www-data /var/www/html/config.inc.php
+  chmod 640 /var/www/html/config.inc.php
+}
 
-# Ensure writable runtime directories (important if a Railway volume is mounted fresh)
+# Ensure writable runtime directories
 mkdir -p /var/ojs/files \
          /var/www/html/cache/t_compile \
          /var/www/html/cache/t_cache \
@@ -211,8 +218,130 @@ mkdir -p /var/ojs/files \
          /var/www/html/cache/_db \
          /var/www/html/cache/opcache \
          /var/www/html/public
-chown www-data:www-data /var/www/html/config.inc.php
-chmod 640 /var/www/html/config.inc.php
+chown -R www-data:www-data /var/ojs/files /var/www/html/cache /var/www/html/public || true
+
+# Check if MariaDB is reachable and whether OJS `versions` table exists yet
+DB_READY=0
+for i in $(seq 1 15); do
+  if mariadb --host="${DB_HOST}" --port="${DB_PORT}" --user="${DB_USER}" --password="${DB_PASSWORD}" --skip-ssl -e "SELECT 1;" "${DB_NAME}" >/dev/null 2>&1; then
+    DB_READY=1
+    break
+  fi
+  echo "[bootstrap] Waiting for database ${DB_HOST}:${DB_PORT} (attempt ${i}/15)..."
+  sleep 2
+done
+
+HAS_VERSIONS=0
+if [ "$DB_READY" -eq 1 ]; then
+  if mariadb --host="${DB_HOST}" --port="${DB_PORT}" --user="${DB_USER}" --password="${DB_PASSWORD}" --skip-ssl -N -e "SHOW TABLES LIKE 'versions';" "${DB_NAME}" 2>/dev/null | grep -q '^versions$'; then
+    HAS_VERSIONS=1
+  fi
+fi
+
+# Auto-install OJS + BJISA cleanly on a fresh empty database
+if [ "$DB_READY" -eq 1 ] && [ "$HAS_VERSIONS" -eq 0 ] && [ "${AUTO_BOOTSTRAP:-1}" = "1" ]; then
+  echo "[bootstrap] Fresh database detected — starting automatic OJS + BJISA setup..."
+  write_config "Off" "Off" "Off" "http://127.0.0.1:${PORT}" '["127.0.0.1", "localhost"]'
+
+  # Start Apache temporarily in background to run OJS's real HTTP web installer (avoids CLI router bugs)
+  apache2-foreground &
+  APACHE_PID=$!
+  sleep 3
+
+  ADMIN_USER="${OJS_ADMIN_USER:-admin}"
+  ADMIN_PASS="${OJS_ADMIN_PASSWORD:-$(php -r 'echo "Bjisa!" . bin2hex(random_bytes(6));')}"
+  ADMIN_EMAIL="${OJS_ADMIN_EMAIL:-admin@localhost.test}"
+
+  echo "[bootstrap] Submitting OJS installer..."
+  php -r '
+    $port = getenv("PORT") ?: "8080";
+    $ch = curl_init("http://127.0.0.1:{$port}/index.php/index/en/install/install");
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 240);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, ["Host: 127.0.0.1:{$port}"]);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
+      "locale" => "en",
+      "timeZone" => "UTC",
+      "filesDir" => "/var/ojs/files",
+      "adminUsername" => getenv("OJS_ADMIN_USER") ?: "admin",
+      "adminPassword" => $argv[1],
+      "adminPassword2" => $argv[1],
+      "adminEmail" => getenv("OJS_ADMIN_EMAIL") ?: "admin@localhost.test",
+      "databaseDriver" => "mysqli",
+      "databaseHost" => getenv("DB_HOST") ?: getenv("MYSQLHOST"),
+      "databaseUsername" => getenv("DB_USER") ?: getenv("MYSQLUSER"),
+      "databasePassword" => getenv("DB_PASSWORD") ?: getenv("MYSQLPASSWORD"),
+      "databaseName" => getenv("DB_NAME") ?: getenv("MYSQLDATABASE"),
+      "oaiRepositoryId" => parse_url(getenv("APP_URL") ?: "https://localhost", PHP_URL_HOST),
+    ]));
+    $res = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    echo "[bootstrap] Installer HTTP={$code} success=" . (strpos((string)$res, "completed successfully") !== false ? "YES" : "NO") . "\n";
+  ' "$ADMIN_PASS" || true
+
+    # Temporarily use http://127.0.0.1 for internal bootstrap curl calls
+    write_config "On" "Off" "Off" "http://127.0.0.1:${PORT}" '["127.0.0.1", "localhost"]'
+    # Create the BJISA journal via REST API if no journal exists yet
+  HAS_JOURNAL=$(mariadb --host="${DB_HOST}" --port="${DB_PORT}" --user="${DB_USER}" --password="${DB_PASSWORD}" --skip-ssl -N -e "SELECT COUNT(*) FROM journals;" "${DB_NAME}" 2>/dev/null || echo "0")
+  if [ "$HAS_JOURNAL" = "0" ]; then
+    echo "[bootstrap] Creating BJISA journal and applying v3.0.0 theme & policies..."
+    php -r '
+      $port = getenv("PORT") ?: "8080";
+      $host = "127.0.0.1:{$port}";
+      $cookie = "/tmp/bjisa_boot_cookies.txt";
+      @unlink($cookie);
+      $ch = curl_init("http://127.0.0.1:{$port}/index.php/index/login");
+      curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER=>true, CURLOPT_COOKIEJAR=>$cookie, CURLOPT_COOKIEFILE=>$cookie, CURLOPT_HTTPHEADER=>["Host: {$host}"]]);
+      $html = curl_exec($ch);
+      preg_match("/name=\"csrfToken\"\s+value=\"([^\"]+)\"/", (string)$html, $m);
+      $csrf = $m[1] ?? "";
+      curl_setopt_array($ch, [CURLOPT_URL=>"http://127.0.0.1:{$port}/index.php/index/login/signIn", CURLOPT_POST=>true, CURLOPT_FOLLOWLOCATION=>true, CURLOPT_POSTFIELDS=>http_build_query(["csrfToken"=>$csrf,"source"=>"","username"=>getenv("OJS_ADMIN_USER") ?: "admin","password"=>$argv[1]])]);
+      curl_exec($ch);
+      curl_setopt_array($ch, [CURLOPT_URL=>"http://127.0.0.1:{$port}/index.php/index/admin/contexts", CURLOPT_POST=>false, CURLOPT_FOLLOWLOCATION=>true]);
+      $adminHtml = (string)curl_exec($ch);
+      preg_match("/csrfToken\"\s*:\s*\"([^\"]+)\"/", $adminHtml, $m2);
+      if (!$m2) preg_match("/name=\"csrf-token\"\s+content=\"([^\"]+)\"/", $adminHtml, $m2);
+      $apiCsrf = $m2[1] ?? "";
+      $payload = json_encode([
+        "name"=>["en"=>"Balthy Journal of Intelligent Systems and Applications"],
+        "acronym"=>["en"=>"BJISA"],
+        "urlPath"=>"bjisa",
+        "enabled"=>true,
+        "primaryLocale"=>"en",
+        "supportedLocales"=>["en"],
+        "supportedFormLocales"=>["en"],
+        "supportedSubmissionLocales"=>["en"],
+        "supportedDefaultSubmissionLocale"=>"en",
+        "contactName"=>"Varasiddhi Academic Press",
+        "contactEmail"=>getenv("OJS_ADMIN_EMAIL") ?: "admin@localhost.test",
+        "country"=>"IN",
+        "disableUserReg"=>false,
+      ]);
+      curl_setopt_array($ch, [CURLOPT_URL=>"http://127.0.0.1:{$port}/index.php/index/api/v1/contexts", CURLOPT_POST=>true, CURLOPT_POSTFIELDS=>$payload, CURLOPT_HTTPHEADER=>["Host: {$host}","Content-Type: application/json","X-Csrf-Token: {$apiCsrf}"]]);
+      $res = curl_exec($ch);
+      $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+      curl_close($ch);
+      @unlink($cookie);
+      echo "[bootstrap] Create journal API HTTP={$code}\n";
+    ' "$ADMIN_PASS" || true
+
+    # Apply full BJISA branding, sections, static pages, nav bar, and v3.0.0 light theme
+    php /usr/local/bin/bootstrap-bjisa.php || true
+  fi
+
+  # Clear caches & stop temp Apache before exec
+  rm -rf /var/www/html/cache/t_compile/* /var/www/html/cache/t_cache/* /var/www/html/cache/t_config/* /var/www/html/cache/_db/* /var/www/html/cache/*.php || true
+  kill "$APACHE_PID" 2>/dev/null || true
+  wait "$APACHE_PID" 2>/dev/null || true
+  echo "[bootstrap] Automatic BJISA setup finished!"
+fi
+
+# Always rewrite final production config.inc.php cleanly
+write_config "${OJS_INSTALLED:-On}"
+rm -rf /var/www/html/cache/t_compile/* /var/www/html/cache/t_cache/* /var/www/html/cache/t_config/* /var/www/html/cache/_db/* /var/www/html/cache/*.php || true
 chown -R www-data:www-data /var/ojs/files /var/www/html/cache /var/www/html/public || true
 
 exec apache2-foreground
