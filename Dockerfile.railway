@@ -1,0 +1,89 @@
+FROM php:8.3-apache-bookworm
+
+# Install system dependencies, MariaDB client, poppler-utils (pdftotext), and PHP extensions
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libfreetype6-dev \
+    libicu-dev \
+    libjpeg62-turbo-dev \
+    libonig-dev \
+    libpng-dev \
+    libwebp-dev \
+    libxml2-dev \
+    libxslt1-dev \
+    libzip-dev \
+    poppler-utils \
+    mariadb-client \
+    tar \
+    unzip \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+    && docker-php-ext-install -j$(nproc) \
+        bcmath \
+        ftp \
+        gd \
+        intl \
+        mbstring \
+        mysqli \
+        opcache \
+        pdo_mysql \
+        xsl \
+        zip \
+    && a2enmod rewrite headers setenvif remoteip \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Tune PHP & OPcache for Railway Free Tier (512 MB RAM cap per service)
+RUN { \
+    echo 'expose_php = Off'; \
+    echo 'display_errors = Off'; \
+    echo 'display_startup_errors = Off'; \
+    echo 'log_errors = On'; \
+    echo 'error_log = /proc/self/fd/2'; \
+    echo 'memory_limit = 256M'; \
+    echo 'upload_max_filesize = 32M'; \
+    echo 'post_max_size = 32M'; \
+    echo 'max_execution_time = 120'; \
+    echo 'date.timezone = UTC'; \
+    echo 'opcache.enable = 1'; \
+    echo 'opcache.memory_consumption = 64'; \
+    echo 'opcache.interned_strings_buffer = 8'; \
+    echo 'opcache.max_accelerated_files = 12000'; \
+    echo 'opcache.validate_timestamps = 0'; \
+    echo 'session.cookie_httponly = 1'; \
+    echo 'session.use_strict_mode = 1'; \
+    } > /usr/local/etc/php/conf.d/ojs-railway.ini
+
+# Keep Apache lightweight inside 512 MB RAM
+RUN { \
+    echo '<IfModule mpm_prefork_module>'; \
+    echo '    StartServers 2'; \
+    echo '    MinSpareServers 1'; \
+    echo '    MaxSpareServers 3'; \
+    echo '    MaxRequestWorkers 6'; \
+    echo '    MaxConnectionsPerChild 300'; \
+    echo '</IfModule>'; \
+    } > /etc/apache2/conf-available/mpm-railway.conf \
+    && a2enconf mpm-railway
+
+# Copy Apache VirtualHost & startup script
+COPY deploy/railway/apache-ojs.conf /etc/apache2/sites-available/000-default.conf
+COPY deploy/railway/railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
+RUN chmod +x /usr/local/bin/railway-entrypoint.sh
+
+# Copy OJS 3.5.0-7 + BJISA v3.0.0 child theme
+WORKDIR /var/www/html
+COPY ojs-3.5.0-7 /var/www/html
+
+# Ensure runtime directories exist with correct ownership
+RUN mkdir -p /var/ojs/files \
+        /var/www/html/cache/t_compile \
+        /var/www/html/cache/t_cache \
+        /var/www/html/cache/t_config \
+        /var/www/html/cache/_db \
+        /var/www/html/cache/opcache \
+        /var/www/html/public \
+    && chown -R www-data:www-data /var/ojs/files /var/www/html/cache /var/www/html/public \
+    && chmod -R 775 /var/ojs/files /var/www/html/cache /var/www/html/public
+
+ENV PORT=8080
+EXPOSE 8080
+
+ENTRYPOINT ["/usr/local/bin/railway-entrypoint.sh"]

@@ -1,0 +1,20 @@
+# Local portable runtime & secrets (NEVER commit!)
+.runtime/
+deploy/.env
+deploy/certs/
+deploy/config.prod.inc.php
+ojs-3.5.0-7/config.inc.php
+
+# Runtime caches
+ojs-3.5.0-7/cache/t_compile/*
+ojs-3.5.0-7/cache/t_cache/*
+ojs-3.5.0-7/cache/t_config/*
+ojs-3.5.0-7/cache/_db/*
+ojs-3.5.0-7/cache/opcache/*
+ojs-3.5.0-7/cache/*.php
+
+# Local dumps & helper scripts
+*.sql
+*.sql.gz
+*.docx
+*.log
