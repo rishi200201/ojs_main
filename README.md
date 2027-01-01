@@ -4,7 +4,7 @@ Production-ready **Open Journal Systems (OJS) 3.5.0-7 LTS** deployment for **Bal
 
 - **Live Site:** https://www.balthyjournals.com
 - **Platform:** OJS `3.5.0-7` LTS (PHP 8.3 + MariaDB 11.x + Apache)
-- **Theme:** Upgrade-safe child theme `plugins/themes/bjisa` (`v3.1.0.0`) — upstream OJS core PHP and GPL v3 license headers remain unmodified.
+- **Theme:** Upgrade-safe child theme `plugins/themes/bjisa` (`v3.1.0.0`) — upstream OJS core PHP and GPL v3 license headers remain unmodified (only `plugins/generic/webFeed/templates/rss2.tpl` carries a 2-line PHP 8.3 `date_format` patch preventing an HTTP 500 when no issues are published yet).
 
 ## Repository Structure
 

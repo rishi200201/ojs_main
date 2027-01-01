@@ -39,8 +39,7 @@
 			<webMaster>{$context->getData('supportEmail')|strip|escape:"html"}{if $context->getData('contactName')} ({$context->getData('supportName')|strip|escape:"html"}){/if}</webMaster>
 		{/if}
 
-		{capture assign="latestDate"}{$latestDate|strtotime}{/capture}
-		<pubDate>{$smarty.const.DATE_RSS|date:$latestDate}</pubDate>
+		<pubDate>{$latestDate|date_format:$smarty.const.DATE_RSS}</pubDate>
 
 		{* <lastBuildDate/> *}
 		{* <category/> *}
@@ -89,8 +88,9 @@
 				</dc:rights>
 				<cc:license {if ($openAccess === null || $openAccess === $publication->getData('accessStatus')) && $publication->isCCLicense()}rdf:resource="{$publication->getData('licenseUrl')|escape}"{/if} />
 				<guid isPermaLink="true">{url page=$publicationPage op=$publicationOp path=$publication->getData('urlPath')|default:$submission->getId()}</guid>
-				{capture assign="datePublished"}{$publication->getData('datePublished')|strtotime}{/capture}
-				<pubDate>{$smarty.const.DATE_RSS|date:$datePublished}</pubDate>
+				{if $publication->getData('datePublished')}
+					<pubDate>{$publication->getData('datePublished')|date_format:$smarty.const.DATE_RSS}</pubDate>
+				{/if}
 			</item>
 		{/foreach}{* articles *}
 	</channel>

@@ -21,11 +21,11 @@
 	<meta property="og:site_name" content="Balthy Journal of Intelligent Systems and Applications (BJISA)">
 	<meta property="og:title" content="{$bjisaFullTitle|escape}">
 	<meta property="og:description" content="{$bjisaDesc|escape}">
-	<meta property="og:image" content="{$bjisaOgImage|escape}">
+	<meta property="og:image" content="{$bjisaOgImage|escape}?v=3.1.0">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="{$bjisaFullTitle|escape}">
 	<meta name="twitter:description" content="{$bjisaDesc|escape}">
-	<meta name="twitter:image" content="{$bjisaOgImage|escape}">
+	<meta name="twitter:image" content="{$bjisaOgImage|escape}?v=3.1.0">
 
 	<title>{$bjisaFullTitle|escape}</title>
 

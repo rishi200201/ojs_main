@@ -294,7 +294,7 @@ if [ "$DB_READY" -eq 1 ] && [ "$HAS_VERSIONS" -eq 0 ] && [ "${AUTO_BOOTSTRAP:-1}
     # Create the BJISA journal via REST API if no journal exists yet
   HAS_JOURNAL=$(mariadb --host="${DB_HOST}" --port="${DB_PORT}" --user="${DB_USER}" --password="${DB_PASSWORD}" --skip-ssl -N -e "SELECT COUNT(*) FROM journals;" "${DB_NAME}" 2>/dev/null || echo "0")
   if [ "$HAS_JOURNAL" = "0" ]; then
-    echo "[bootstrap] Creating BJISA journal and applying v3.0.0 theme & policies..."
+    echo "[bootstrap] Creating BJISA journal and applying v3.1.0 theme & policies..."
     php -r '
       $port = getenv("PORT") ?: "8080";
       $host = "127.0.0.1:{$port}";
@@ -335,7 +335,7 @@ if [ "$DB_READY" -eq 1 ] && [ "$HAS_VERSIONS" -eq 0 ] && [ "${AUTO_BOOTSTRAP:-1}
       echo "[bootstrap] Create journal API HTTP={$code}\n";
     ' "$ADMIN_PASS" || true
 
-    # Apply full BJISA branding, sections, static pages, nav bar, and v3.0.0 light theme
+    # Apply full BJISA branding, sections, static pages, nav bar, and v3.1.0 light theme
     php /usr/local/bin/bootstrap-bjisa.php || true
   fi
 

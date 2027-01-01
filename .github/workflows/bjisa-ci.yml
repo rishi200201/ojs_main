@@ -40,7 +40,7 @@ jobs:
           bash -n deploy/railway/railway-entrypoint.sh
           bash -n deploy/backup.sh
 
-      - name: Validate JSON and XML metadata
+      - name: Validate JSON, XML, and JS syntax
         run: |
           set -euo pipefail
           python3 -m json.tool railway.json > /dev/null
@@ -48,6 +48,11 @@ jobs:
             $xml = simplexml_load_file("ojs-3.5.0-7/plugins/themes/bjisa/version.xml");
             if (!$xml) { fwrite(STDERR, "Invalid version.xml\n"); exit(1); }
           '
+          node --check ojs-3.5.0-7/plugins/themes/bjisa/js/bjisa-forms.js
+          if grep -q 'DATE_RSS|date:' ojs-3.5.0-7/plugins/generic/webFeed/templates/rss2.tpl; then
+            echo "ERROR: Unsafe PHP 8.3 date() call detected in rss2.tpl" >&2
+            exit 1
+          fi
 
       - name: Ensure Unix LF line endings on container scripts
         run: |

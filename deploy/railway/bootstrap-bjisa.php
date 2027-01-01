@@ -209,7 +209,7 @@ HTML;
         $footerHtml = <<<'HTML'
 <div class="bjisa-footer-grid">
   <div class="bjisa-footer-brand">
-    <img src="/plugins/themes/bjisa/images/varasiddhi-press-logo.png?v=3.0.0" alt="Varasiddhi Academic Press Seal" class="bjisa-footer-seal" width="78" height="78" />
+    <img src="/plugins/themes/bjisa/images/varasiddhi-press-logo.png?v=3.1.0" alt="Varasiddhi Academic Press Seal" class="bjisa-footer-seal" width="78" height="78" loading="lazy" decoding="async" />
     <div>
       <h4>Balthy Journal of Intelligent Systems and Applications (BJISA)</h4>
       <p>Published by <strong>Varasiddhi Academic Press</strong><br>

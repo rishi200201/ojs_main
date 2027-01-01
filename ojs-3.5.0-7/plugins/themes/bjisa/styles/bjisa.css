@@ -1,6 +1,6 @@
 /* ==========================================================================
    Balthy Journal of Intelligent Systems and Applications (BJISA)
-   Child Theme v3.0.0 — Modern Light Scholarly Design System
+   Child Theme v3.1.0 — Modern Light Scholarly Design System
    Published by Varasiddhi Academic Press
    Zero dark slabs • Pixel-aligned 1160px grid • Zero !important hacks
    ========================================================================== */
@@ -864,7 +864,7 @@ html, body {
   height: 84px;
   margin: 0 auto 20px;
   border-radius: 50%;
-  background: #ffffff url('../images/bjisa-official-logo.png?v=3.0.0') center/contain no-repeat;
+  background: #ffffff url('../images/bjisa-official-logo.png?v=3.1.0') center/contain no-repeat;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-xs);
 }
