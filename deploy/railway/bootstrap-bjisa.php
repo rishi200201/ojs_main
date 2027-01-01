@@ -210,7 +210,6 @@ HTML;
   <div class="bjisa-footer-brand">
     <img src="/plugins/themes/bjisa/images/varasiddhi-press-logo.png?v=3.1.0" alt="Varasiddhi Vinayaka Academic Press Seal" class="bjisa-footer-seal" width="78" height="78" loading="lazy" decoding="async" />
     <div>
-      <h4>Balthy Journal of Intelligent Systems and Applications (BJISA)</h4>
       <p>Published by <strong>Varasiddhi Vinayaka Academic Press</strong><br>
       32-256, 1st floor, Tirupathi Main Road, Murukambattu, Chittoor,<br>
       Andhra Pradesh &ndash; 517127, India<br>
