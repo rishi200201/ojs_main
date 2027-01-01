@@ -27,7 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         pdo_mysql \
         xsl \
         zip \
-    && a2enmod rewrite headers setenvif remoteip \
+    && a2enmod rewrite headers setenvif remoteip deflate expires \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Tune PHP & OPcache for Railway Free Tier (512 MB RAM cap per service)
@@ -69,7 +69,7 @@ COPY deploy/railway/railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
 COPY deploy/railway/bootstrap-bjisa.php /usr/local/bin/bootstrap-bjisa.php
 RUN chmod +x /usr/local/bin/railway-entrypoint.sh
 
-# Copy OJS 3.5.0-7 + BJISA v3.0.0 child theme
+# Copy OJS 3.5.0-7 + BJISA v3.1.0 child theme
 WORKDIR /var/www/html
 COPY ojs-3.5.0-7 /var/www/html
 

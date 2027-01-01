@@ -1155,3 +1155,42 @@ html, body {
     padding: 24px 20px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Print Stylesheet (Clean Scholarly Articles & Policies Printing)
+   -------------------------------------------------------------------------- */
+@media print {
+  .bjisa_header_actions,
+  .bjisa_nav_bar,
+  .bjisa_mobile_toggle,
+  .bjisa_search_link,
+  .bjisa-cta-row,
+  .bjisa-pw-toggle,
+  .pkp_structure_footer_wrapper {
+    display: none;
+  }
+  body,
+  .pkp_structure_content.bjisa_main_shell .pkp_structure_main.bjisa_main_card,
+  .bjisa-hero,
+  .bjisa-card {
+    background: #ffffff;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .bjisa_header {
+    border: 0;
+    box-shadow: none;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .bjisa-card,
+  .bjisa-step,
+  .bjisa-table {
+    break-inside: avoid;
+  }
+  a {
+    color: #0f172a;
+    text-decoration: underline;
+  }
+}
+

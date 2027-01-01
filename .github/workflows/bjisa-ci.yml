@@ -1,0 +1,75 @@
+name: BJISA CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Syntax, Config & Secret Guard
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+
+      - name: Lint custom PHP files
+        run: |
+          set -euo pipefail
+          for f in \
+            ojs-3.5.0-7/plugins/themes/bjisa/*.php \
+            deploy/railway/bootstrap-bjisa.php; do
+            echo "Linting $f"
+            php -l "$f"
+          done
+
+      - name: Check shell script syntax
+        run: |
+          set -euo pipefail
+          bash -n deploy/railway/railway-entrypoint.sh
+          bash -n deploy/backup.sh
+
+      - name: Validate JSON and XML metadata
+        run: |
+          set -euo pipefail
+          python3 -m json.tool railway.json > /dev/null
+          php -r '
+            $xml = simplexml_load_file("ojs-3.5.0-7/plugins/themes/bjisa/version.xml");
+            if (!$xml) { fwrite(STDERR, "Invalid version.xml\n"); exit(1); }
+          '
+
+      - name: Ensure Unix LF line endings on container scripts
+        run: |
+          set -euo pipefail
+          for f in \
+            Dockerfile.railway \
+            deploy/railway/railway-entrypoint.sh \
+            deploy/railway/apache-ojs.conf \
+            deploy/backup.sh; do
+            if grep -q $'\r' "$f"; then
+              echo "ERROR: CRLF line endings detected in $f" >&2
+              exit 1
+            fi
+          done
+
+      - name: Guard against accidentally committed secrets or dumps
+        run: |
+          set -euo pipefail
+          BAD=$(git ls-files | grep -E '(^|/)config\.inc\.php$|(^|/)\.env$|secrets\.env$|\.sql$|\.docx$|^\.runtime/' || true)
+          if [ -n "$BAD" ]; then
+            echo "ERROR: Forbidden tracked files detected:" >&2
+            echo "$BAD" >&2
+            exit 1
+          fi
+          echo "All checks passed."

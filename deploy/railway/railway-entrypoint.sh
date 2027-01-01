@@ -48,6 +48,7 @@ if [ -n "${SMTP_HOST:-}" ]; then
   SMTP_USER="${SMTP_USER:-}"
   SMTP_PASSWORD="${SMTP_PASSWORD:-}"
   SMTP_FROM="${SMTP_FROM:-noreply@${APP_HOST}}"
+  SMTP_DMARC_FROM="${SMTP_DMARC_FROM:-Off}"
   REQUIRE_VALIDATION="${REQUIRE_VALIDATION:-On}"
 else
   EMAIL_DEFAULT="log"
@@ -57,6 +58,7 @@ else
   SMTP_USER=""
   SMTP_PASSWORD=""
   SMTP_FROM="noreply@${APP_HOST}"
+  SMTP_DMARC_FROM="Off"
   REQUIRE_VALIDATION="${REQUIRE_VALIDATION:-Off}"
 fi
 
@@ -150,7 +152,7 @@ smtp_password = "${SMTP_PASSWORD}"
 allow_envelope_sender = On
 default_envelope_sender = "${SMTP_FROM}"
 force_default_envelope_sender = On
-force_dmarc_compliant_from = Off
+force_dmarc_compliant_from = ${SMTP_DMARC_FROM}
 require_validation = ${REQUIRE_VALIDATION}
 validation_timeout = 14
 
@@ -219,6 +221,11 @@ mkdir -p /var/ojs/files \
          /var/www/html/cache/opcache \
          /var/www/html/public
 chown -R www-data:www-data /var/ojs/files /var/www/html/cache /var/www/html/public || true
+
+# Validate required database vars early with a clear message (never prints secrets)
+if [ -z "${DB_HOST:-}" ] || [ -z "${DB_NAME:-}" ] || [ -z "${DB_USER:-}" ]; then
+  echo "[startup] WARNING: Database variables (DB_HOST/DB_NAME/DB_USER) are not fully set." >&2
+fi
 
 # Check if MariaDB is reachable and whether OJS `versions` table exists yet
 DB_READY=0
