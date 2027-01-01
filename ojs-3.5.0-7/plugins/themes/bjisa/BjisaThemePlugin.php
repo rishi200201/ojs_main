@@ -4,7 +4,7 @@
  * @file plugins/themes/bjisa/BjisaThemePlugin.php
  *
  * Child theme for Balthy Journal of Intelligent Systems and Applications (BJISA)
- * published by Varasiddhi Academic Press.
+ * published by Varasiddhi Vinayaka Academic Press.
  */
 
 namespace APP\plugins\themes\bjisa;

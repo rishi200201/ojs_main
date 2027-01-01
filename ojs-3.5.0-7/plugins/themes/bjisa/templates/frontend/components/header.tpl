@@ -23,7 +23,7 @@
 						<img src="{$baseUrl}/plugins/themes/bjisa/images/bjisa-official-logo.png?v=3.1.0" alt="BJISA Official Emblem" class="bjisa_logo_mark" width="58" height="58" decoding="async" fetchpriority="high" />
 						<span class="bjisa_brand_text">
 							<span class="bjisa_brand_title">Balthy Journal of Intelligent Systems and Applications</span>
-							<span class="bjisa_brand_sub">BJISA &middot; Varasiddhi Academic Press &middot; Gold Open Access</span>
+							<span class="bjisa_brand_sub">BJISA &middot; Varasiddhi Vinayaka Academic Press &middot; Gold Open Access</span>
 						</span>
 					</a>
 

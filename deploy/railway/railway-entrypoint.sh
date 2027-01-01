@@ -322,7 +322,7 @@ if [ "$DB_READY" -eq 1 ] && [ "$HAS_VERSIONS" -eq 0 ] && [ "${AUTO_BOOTSTRAP:-1}
         "supportedFormLocales"=>["en"],
         "supportedSubmissionLocales"=>["en"],
         "supportedDefaultSubmissionLocale"=>"en",
-        "contactName"=>"Varasiddhi Academic Press",
+        "contactName"=>"Varasiddhi Vinayaka Academic Press",
         "contactEmail"=>getenv("OJS_ADMIN_EMAIL") ?: "admin@localhost.test",
         "country"=>"IN",
         "disableUserReg"=>false,

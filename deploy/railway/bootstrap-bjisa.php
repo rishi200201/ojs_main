@@ -35,10 +35,10 @@ class RailwayBootstrapBjisaTool extends \PKP\cliTool\CommandLineTool
         $aboutHtml = <<<'HTML'
 <p>Welcome to the <strong>Balthy Journal of Intelligent Systems and Applications (BJISA)</strong>, a premier peer-reviewed scholarly publication dedicated to advancing the frontiers of artificial intelligence, intelligent systems, and their real-world applications.</p>
 <h3>Our Publisher</h3>
-<p>BJISA is proudly published and managed by <strong>Varasiddhi Academic Press</strong>, an independent international publisher committed to fostering scholarly excellence, rigorous peer review, and cutting-edge dissemination of knowledge across the global research community.</p>
+<p>BJISA is proudly published and managed by <strong>Varasiddhi Vinayaka Academic Press</strong>, an independent international publisher committed to fostering scholarly excellence, rigorous peer review, and cutting-edge dissemination of knowledge across the global research community.</p>
 <h3>Vision</h3>
 <blockquote class="bjisa-vision">&ldquo;To create wisdom and make scientific contents accessible to all.&rdquo;</blockquote>
-<p>At the heart of BJISA and Varasiddhi Academic Press lies a shared belief: scientific discovery should not be confined behind barriers, but should serve as a catalyst for global progress. Our vision is to cultivate deep scientific wisdom and remove obstacles to knowledge sharing, ensuring that groundbreaking research in intelligent systems is freely, equitably, and openly accessible to researchers, educators, students, and practitioners worldwide.</p>
+<p>At the heart of BJISA and Varasiddhi Vinayaka Academic Press lies a shared belief: scientific discovery should not be confined behind barriers, but should serve as a catalyst for global progress. Our vision is to cultivate deep scientific wisdom and remove obstacles to knowledge sharing, ensuring that groundbreaking research in intelligent systems is freely, equitably, and openly accessible to researchers, educators, students, and practitioners worldwide.</p>
 <h3>Why Publish With Us?</h3>
 <ul>
   <li><strong>Open Access Commitment:</strong> Available to the global public without subscription barriers.</li>
@@ -142,7 +142,7 @@ HTML;
 HTML;
 
         $apcHtml = <<<'HTML'
-<p><strong>BJISA</strong> operates as a fully Open Access journal published by <strong>Varasiddhi Academic Press</strong> under CC BY 4.0.</p>
+<p><strong>BJISA</strong> operates as a fully Open Access journal published by <strong>Varasiddhi Vinayaka Academic Press</strong> under CC BY 4.0.</p>
 <table class="bjisa-table">
   <thead><tr><th>Fee Type</th><th>Amount</th><th>Details</th></tr></thead>
   <tbody>
@@ -158,7 +158,7 @@ HTML;
   <span class="bjisa-eyebrow">BJISA &bull; Peer-Reviewed &bull; Gold Open Access</span>
   <h1 class="bjisa-hero-title">Balthy Journal of Intelligent Systems and Applications</h1>
   <p class="bjisa-vision">&ldquo;To create wisdom and make scientific contents accessible to all.&rdquo;</p>
-  <p class="bjisa-hero-lead">An independent, international, open-access journal published by <strong>Varasiddhi Academic Press</strong>, bridging foundational research in artificial intelligence and intelligent computing with real-world impact across industry, healthcare, science, and society.</p>
+  <p class="bjisa-hero-lead">An independent, international, open-access journal published by <strong>Varasiddhi Vinayaka Academic Press</strong>, bridging foundational research in artificial intelligence and intelligent computing with real-world impact across industry, healthcare, science, and society.</p>
   <div class="bjisa-meta-badges">
     <span class="bjisa-badge">CC BY 4.0 License</span>
     <span class="bjisa-badge">Submission Fee: $0</span>
@@ -208,10 +208,10 @@ HTML;
         $footerHtml = <<<'HTML'
 <div class="bjisa-footer-grid">
   <div class="bjisa-footer-brand">
-    <img src="/plugins/themes/bjisa/images/varasiddhi-press-logo.png?v=3.1.0" alt="Varasiddhi Academic Press Seal" class="bjisa-footer-seal" width="78" height="78" loading="lazy" decoding="async" />
+    <img src="/plugins/themes/bjisa/images/varasiddhi-press-logo.png?v=3.1.0" alt="Varasiddhi Vinayaka Academic Press Seal" class="bjisa-footer-seal" width="78" height="78" loading="lazy" decoding="async" />
     <div>
       <h4>Balthy Journal of Intelligent Systems and Applications (BJISA)</h4>
-      <p>Published by <strong>Varasiddhi Academic Press</strong><br>
+      <p>Published by <strong>Varasiddhi Vinayaka Academic Press</strong><br>
       32-256, 1st floor, Tirupathi Main Road, Murukambattu, Chittoor,<br>
       Andhra Pradesh &ndash; 517127, India<br>
       ISSN: In process &bull; License: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
@@ -239,7 +239,7 @@ HTML;
   </div>
 </div>
 <div class="bjisa-footer-bottom">
-  <span>&copy; 2026 Varasiddhi Academic Press &mdash; BJISA</span>
+  <span>&copy; 2026 Varasiddhi Vinayaka Academic Press &mdash; BJISA</span>
   <span><em>&ldquo;To create wisdom and make scientific contents accessible to all.&rdquo;</em></span>
 </div>
 HTML;
@@ -261,18 +261,18 @@ HTML;
         $context->setData('name', 'Balthy Journal of Intelligent Systems and Applications', $locale);
         $context->setData('acronym', 'BJISA', $locale);
         $context->setData('abbreviation', 'Balthy J. Intell. Syst. Appl.', $locale);
-        $context->setData('description', '<p>A peer-reviewed, Gold Open Access journal published by Varasiddhi Academic Press. ISSN: In process</p>', $locale);
+        $context->setData('description', '<p>A peer-reviewed, Gold Open Access journal published by Varasiddhi Vinayaka Academic Press. ISSN: In process</p>', $locale);
         $context->setData('about', $aboutHtml, $locale);
         $context->setData('additionalHomeContent', $homeHtml, $locale);
         $context->setData('authorGuidelines', $authorGuidelinesHtml, $locale);
         $context->setData('openAccessPolicy', $openAccessHtml, $locale);
         $context->setData('submissionChecklist', $checklistHtml, $locale);
         $context->setData('pageFooter', $footerHtml, $locale);
-        $context->setData('publisherInstitution', 'Varasiddhi Academic Press');
-        $context->setData('contactName', 'Varasiddhi Academic Press');
-        $context->setData('contactAffiliation', 'Varasiddhi Academic Press, Chittoor, Andhra Pradesh, India', $locale);
+        $context->setData('publisherInstitution', 'Varasiddhi Vinayaka Academic Press');
+        $context->setData('contactName', 'Varasiddhi Vinayaka Academic Press');
+        $context->setData('contactAffiliation', 'Varasiddhi Vinayaka Academic Press, Chittoor, Andhra Pradesh, India', $locale);
         $context->setData('contactEmail', $adminEmail);
-        $context->setData('mailingAddress', "Varasiddhi Academic Press\n32-256, 1st floor, Tirupathi Main Road,\nMurukambattu, Chittoor\nAndhra Pradesh - 517127, India");
+        $context->setData('mailingAddress', "Varasiddhi Vinayaka Academic Press\n32-256, 1st floor, Tirupathi Main Road,\nMurukambattu, Chittoor\nAndhra Pradesh - 517127, India");
         $context->setData('country', 'IN');
         $context->setData('licenseUrl', 'https://creativecommons.org/licenses/by/4.0/');
         $context->setData('copyrightHolderType', 'author');
@@ -292,9 +292,9 @@ HTML;
         // Site settings (direct upsert to avoid SiteDAO decimal locale bug)
         foreach ([
             ['title', 'en', 'Balthy Journal of Intelligent Systems and Applications'],
-            ['contactName', 'en', 'Varasiddhi Academic Press'],
+            ['contactName', 'en', 'Varasiddhi Vinayaka Academic Press'],
             ['contactEmail', 'en', $adminEmail],
-            ['about', 'en', '<p><strong>Balthy Journal of Intelligent Systems and Applications (BJISA)</strong> &mdash; published by Varasiddhi Academic Press.</p>'],
+            ['about', 'en', '<p><strong>Balthy Journal of Intelligent Systems and Applications (BJISA)</strong> &mdash; published by Varasiddhi Vinayaka Academic Press.</p>'],
             ['pageFooter', 'en', $footerHtml],
             ['minPasswordLength', '', '6'],
         ] as [$k, $loc, $val]) {

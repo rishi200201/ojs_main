@@ -10,4 +10,4 @@ msgid "plugins.themes.bjisa.name"
 msgstr "BJISA Theme"
 
 msgid "plugins.themes.bjisa.description"
-msgstr "Official child theme for Balthy Journal of Intelligent Systems and Applications (BJISA), published by Varasiddhi Academic Press."
+msgstr "Official child theme for Balthy Journal of Intelligent Systems and Applications (BJISA), published by Varasiddhi Vinayaka Academic Press."

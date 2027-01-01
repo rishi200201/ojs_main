@@ -4,9 +4,9 @@
  *}
 {assign var="bjisaFullTitle" value=$pageTitleTranslated|strip_tags|trim}
 {if $requestedPage|escape|default:"index" != 'index' && $currentContext && $currentContext->getLocalizedName()}
-	{assign var="bjisaFullTitle" value="$bjisaFullTitle | BJISA — Varasiddhi Academic Press"}
+	{assign var="bjisaFullTitle" value="$bjisaFullTitle | BJISA — Varasiddhi Vinayaka Academic Press"}
 {/if}
-{assign var="bjisaDesc" value="Balthy Journal of Intelligent Systems and Applications (BJISA) — peer-reviewed, Gold Open Access journal published by Varasiddhi Academic Press advancing AI, intelligent systems, and real-world applications."}
+{assign var="bjisaDesc" value="Balthy Journal of Intelligent Systems and Applications (BJISA) — peer-reviewed, Gold Open Access journal published by Varasiddhi Vinayaka Academic Press advancing AI, intelligent systems, and real-world applications."}
 {assign var="bjisaOgImage" value="$baseUrl/plugins/themes/bjisa/images/bjisa-official-logo.png"}
 <head>
 	<meta charset="{$defaultCharset|escape}">

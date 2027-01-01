@@ -1,6 +1,6 @@
 # Balthy Journal of Intelligent Systems and Applications (BJISA)
 
-Production-ready **Open Journal Systems (OJS) 3.5.0-7 LTS** deployment for **Balthy Journal of Intelligent Systems and Applications (BJISA)**, published by **Varasiddhi Academic Press**.
+Production-ready **Open Journal Systems (OJS) 3.5.0-7 LTS** deployment for **Balthy Journal of Intelligent Systems and Applications (BJISA)**, published by **Varasiddhi Vinayaka Academic Press**.
 
 - **Live Site:** https://www.balthyjournals.com
 - **Platform:** OJS `3.5.0-7` LTS (PHP 8.3 + MariaDB 11.x + Apache)

@@ -1,6 +1,6 @@
 {**
  * plugins/themes/bjisa/templates/frontend/components/footer.tpl
- * Custom BJISA / Varasiddhi Academic Press footer (no PKP logo takeover).
+ * Custom BJISA / Varasiddhi Vinayaka Academic Press footer (no PKP logo takeover).
  *}
 
 	</div><!-- pkp_structure_main -->
