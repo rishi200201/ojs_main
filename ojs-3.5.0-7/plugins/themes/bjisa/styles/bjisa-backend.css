@@ -1,0 +1,22 @@
+/* ==========================================================================
+   BJISA Backend Overrides (Upgrade-Safe)
+   Hide ROR badge icon, "More Information" header, and ROR URL in the
+   Add Contributor -> Affiliations table while keeping the "..." actions
+   menu and custom institution edit inputs usable.
+   ========================================================================== */
+
+.pkpFormField--affiliations a[href*="ror.org"] {
+  display: none !important;
+}
+
+.pkpFormField--affiliations thead th:nth-child(2) {
+  display: none;
+}
+
+.pkpFormField--affiliations tbody td:nth-child(2):not(:has(input)) {
+  display: none;
+}
+
+.pkpFormField--affiliations thead th:first-child {
+  width: auto;
+}

@@ -25,6 +25,10 @@ class BjisaThemePlugin extends ThemePlugin
         $this->addScript('bjisa-forms', 'js/bjisa-forms.js?v=3.2.0', [
             'priority' => PKPTemplateManager::STYLE_SEQUENCE_LAST,
         ]);
+        $this->addStyle('bjisa-backend', 'styles/bjisa-backend.css?v=3.2.1', [
+            'contexts' => ['backend'],
+            'priority' => PKPTemplateManager::STYLE_SEQUENCE_LAST,
+        ]);
 
         // Privacy Consent is already collected during registration; remove the duplicate
         // checkbox from the Make a Submission start form in an upgrade-safe way.
