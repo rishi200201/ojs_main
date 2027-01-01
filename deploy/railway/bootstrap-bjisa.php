@@ -160,7 +160,6 @@ HTML;
   <p class="bjisa-vision">&ldquo;To create wisdom and make scientific contents accessible to all.&rdquo;</p>
   <p class="bjisa-hero-lead">An independent, international, open-access journal published by <strong>Varasiddhi Academic Press</strong>, bridging foundational research in artificial intelligence and intelligent computing with real-world impact across industry, healthcare, science, and society.</p>
   <div class="bjisa-meta-badges">
-    <span class="bjisa-badge">Double-Blind Peer Review</span>
     <span class="bjisa-badge">CC BY 4.0 License</span>
     <span class="bjisa-badge">Submission Fee: $0</span>
     <span class="bjisa-badge">APC: $500 USD (upon acceptance)</span>
@@ -178,7 +177,7 @@ HTML;
   <div class="bjisa-step"><span class="bjisa-step-num">1</span><h3>Register or Sign In</h3><p>Create your free author account in under a minute using the Register button above.</p></div>
   <div class="bjisa-step"><span class="bjisa-step-num">2</span><h3>Prepare Manuscript</h3><p>Format in Word (.docx) or LaTeX (.tex + PDF) with 300+ DPI figures and Vancouver references.</p></div>
   <div class="bjisa-step"><span class="bjisa-step-num">3</span><h3>Submit Online ($0)</h3><p>Select your article track, upload files, add co-authors and keywords, and submit with no upfront fee.</p></div>
-  <div class="bjisa-step"><span class="bjisa-step-num">4</span><h3>Review &amp; Publish</h3><p>Evaluated via double-blind peer review and published openly worldwide under CC BY 4.0.</p></div>
+  <div class="bjisa-step"><span class="bjisa-step-num">4</span><h3>Review &amp; Publish</h3><p>Evaluated via peer review and published openly worldwide under CC BY 4.0.</p></div>
 </div>
 <h2 class="bjisa-section-heading">Core Subject Domains &amp; Tracks</h2>
 <p class="bjisa-section-sub">We welcome theoretical, algorithmic, and applied contributions across five focused research domains.</p>
