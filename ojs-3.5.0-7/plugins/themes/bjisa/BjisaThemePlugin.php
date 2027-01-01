@@ -30,11 +30,21 @@ class BjisaThemePlugin extends ThemePlugin
             'priority' => PKPTemplateManager::STYLE_SEQUENCE_LAST,
         ]);
 
-        // Privacy Consent is already collected during registration; remove the duplicate
-        // checkbox from the Make a Submission start form in an upgrade-safe way.
+        // Clean up submission forms in an upgrade-safe way:
+        // 1. Privacy Consent is already collected during registration.
+        // 2. Contributor role defaults silently to Author (removes radio selector).
         Hook::add('Form::config::before', function (string $hookName, mixed $form): bool {
-            if ($form instanceof FormComponent && $form->id === 'startSubmission') {
+            if (!$form instanceof FormComponent) {
+                return Hook::CONTINUE;
+            }
+            if ($form->id === 'startSubmission') {
                 $form->removeField('privacyConsent');
+            } elseif ($form->id === 'contributor') {
+                $roleField = $form->getField('userGroupId');
+                if ($roleField !== null && isset($roleField->value)) {
+                    $form->addHiddenField('userGroupId', $roleField->value);
+                    $form->removeField('userGroupId');
+                }
             }
             return Hook::CONTINUE;
         });
