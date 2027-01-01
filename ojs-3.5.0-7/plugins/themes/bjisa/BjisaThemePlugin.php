@@ -32,7 +32,8 @@ class BjisaThemePlugin extends ThemePlugin
 
         // Clean up submission forms in an upgrade-safe way:
         // 1. Privacy Consent is already collected during registration.
-        // 2. Contributor role defaults silently to Author (removes radio selector).
+        // 2. Simplify Add Contributor: remove Preferred Public Name & Bio Statement,
+        //    and default Contributor's Role (Author) & Publication Lists (true) silently.
         Hook::add('Form::config::before', function (string $hookName, mixed $form): bool {
             if (!$form instanceof FormComponent) {
                 return Hook::CONTINUE;
@@ -40,10 +41,19 @@ class BjisaThemePlugin extends ThemePlugin
             if ($form->id === 'startSubmission') {
                 $form->removeField('privacyConsent');
             } elseif ($form->id === 'contributor') {
+                $form->removeField('preferredPublicName');
+                $form->removeField('biography');
+
                 $roleField = $form->getField('userGroupId');
                 if ($roleField !== null && isset($roleField->value)) {
                     $form->addHiddenField('userGroupId', $roleField->value);
                     $form->removeField('userGroupId');
+                }
+
+                $browseField = $form->getField('includeInBrowse');
+                if ($browseField !== null) {
+                    $form->addHiddenField('includeInBrowse', true);
+                    $form->removeField('includeInBrowse');
                 }
             }
             return Hook::CONTINUE;
