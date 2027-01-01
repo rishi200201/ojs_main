@@ -56,9 +56,9 @@ RUN { \
     echo '<IfModule mpm_prefork_module>'; \
     echo '    StartServers 2'; \
     echo '    MinSpareServers 2'; \
-    echo '    MaxSpareServers 4'; \
-    echo '    MaxRequestWorkers 12'; \
-    echo '    MaxConnectionsPerChild 300'; \
+    echo '    MaxSpareServers 5'; \
+    echo '    MaxRequestWorkers 20'; \
+    echo '    MaxConnectionsPerChild 250'; \
     echo '</IfModule>'; \
     } > /etc/apache2/conf-available/mpm-railway.conf \
     && a2enconf mpm-railway
