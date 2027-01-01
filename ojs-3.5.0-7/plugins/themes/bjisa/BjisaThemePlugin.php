@@ -17,10 +17,10 @@ class BjisaThemePlugin extends ThemePlugin
     public function init(): void
     {
         $this->setParent('defaultthemeplugin');
-        $this->addStyle('bjisa', 'styles/bjisa.css', [
+        $this->addStyle('bjisa', 'styles/bjisa.css?v=3.2.0', [
             'priority' => PKPTemplateManager::STYLE_SEQUENCE_LAST,
         ]);
-        $this->addScript('bjisa-forms', 'js/bjisa-forms.js', [
+        $this->addScript('bjisa-forms', 'js/bjisa-forms.js?v=3.2.0', [
             'priority' => PKPTemplateManager::STYLE_SEQUENCE_LAST,
         ]);
     }

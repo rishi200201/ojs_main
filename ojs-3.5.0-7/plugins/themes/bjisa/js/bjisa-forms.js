@@ -1,13 +1,39 @@
 (function () {
   function initBjisaForms() {
-    // 0. Mobile navigation drawer toggle
+    // 0. Mobile navigation drawer toggle (with Escape, outside-click & resize cleanup)
     var toggleBtn = document.querySelector('.bjisa_mobile_toggle');
     var navBar = document.getElementById('bjisaPrimaryBar');
+    var headerEl = document.getElementById('headerNavigationContainer');
     if (toggleBtn && navBar && !toggleBtn.dataset.bjisaNavInit) {
       toggleBtn.dataset.bjisaNavInit = '1';
-      toggleBtn.addEventListener('click', function () {
-        var open = navBar.classList.toggle('is-open');
+
+      function setMenuOpen(open) {
+        navBar.classList.toggle('is-open', open);
         toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggleBtn.classList.toggle('is-open', open);
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        setMenuOpen(!navBar.classList.contains('is-open'));
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navBar.classList.contains('is-open')) {
+          setMenuOpen(false);
+          toggleBtn.focus();
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (navBar.classList.contains('is-open') && headerEl && !headerEl.contains(e.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 820 && navBar.classList.contains('is-open')) {
+          setMenuOpen(false);
+        }
       });
     }
 

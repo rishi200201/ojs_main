@@ -30,6 +30,15 @@
 					<div class="bjisa_header_actions">
 						{load_menu name="user" id="navigationUser" ulClass="bjisa_user_nav"}
 						<button class="pkp_site_nav_toggle bjisa_mobile_toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="bjisaPrimaryBar">
+							<svg class="bjisa_icon_menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+								<line x1="3" y1="6" x2="21" y2="6"></line>
+								<line x1="3" y1="12" x2="21" y2="12"></line>
+								<line x1="3" y1="18" x2="21" y2="18"></line>
+							</svg>
+							<svg class="bjisa_icon_close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+								<line x1="18" y1="6" x2="6" y2="18"></line>
+								<line x1="6" y1="6" x2="18" y2="18"></line>
+							</svg>
 							<span>Menu</span>
 						</button>
 					</div>
@@ -47,6 +56,10 @@
 							<span>{translate key="common.search"}</span>
 						</a>
 					{/if}
+
+					<div class="bjisa_mobile_account">
+						{load_menu name="user" id="navigationUserMobile" ulClass="bjisa_mobile_user_nav"}
+					</div>
 				</div>
 			</nav>
 		</header>

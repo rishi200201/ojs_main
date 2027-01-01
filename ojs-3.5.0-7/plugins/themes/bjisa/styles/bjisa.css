@@ -1,6 +1,6 @@
 /* ==========================================================================
    Balthy Journal of Intelligent Systems and Applications (BJISA)
-   Child Theme v3.1.0 — Modern Light Scholarly Design System
+   Child Theme v3.2.0 — Modern Light Scholarly Design System
    Published by Varasiddhi Academic Press
    Zero dark slabs • Pixel-aligned 1160px grid • Zero !important hacks
    ========================================================================== */
@@ -46,7 +46,13 @@ html, body {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+#pkp_content_main,
+#pkp_content_footer {
+  scroll-margin-top: 132px;
 }
 
 .bjisa_branded a:focus-visible,
@@ -70,24 +76,25 @@ html, body {
    Header — Clean 2-Row White Flexbox Header (Overrides all default OJS floats)
    -------------------------------------------------------------------------- */
 .bjisa_header {
-  background: var(--surface);
-  border-top: 3px solid var(--indigo);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  box-shadow: var(--shadow-xs);
-  position: relative;
-  z-index: 50;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .bjisa_header::before {
   content: "";
   display: block;
   height: 3px;
-  margin-top: -3px;
   background: linear-gradient(90deg, var(--indigo) 0%, var(--teal) 55%, var(--rose-accent) 100%);
 }
 
 .bjisa_header_top {
-  background: var(--surface);
+  background: transparent;
 }
 
 .bjisa_header_top_inner {
@@ -385,7 +392,9 @@ html, body {
 
 .bjisa_mobile_toggle {
   display: none;
-  height: 38px;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
   padding: 0 14px;
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -394,6 +403,29 @@ html, body {
   font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.bjisa_mobile_toggle:hover {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.bjisa_mobile_toggle .bjisa_icon_close {
+  display: none;
+}
+
+.bjisa_mobile_toggle.is-open .bjisa_icon_menu {
+  display: none;
+}
+
+.bjisa_mobile_toggle.is-open .bjisa_icon_close {
+  display: block;
+}
+
+.bjisa_mobile_account {
+  display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -413,6 +445,24 @@ html, body {
   max-width: 100%;
   margin: 0;
   padding: 36px 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.pkp_structure_content.bjisa_main_shell.has_sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 24px;
+  align-items: start;
+}
+
+.pkp_structure_content.bjisa_main_shell .pkp_structure_sidebar {
+  float: none;
+  width: 100%;
+  margin: 0;
+  padding: 20px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -450,8 +500,9 @@ html, body {
   font-size: 1.9rem;
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   margin: 0 0 14px;
 }
 
@@ -533,10 +584,11 @@ html, body {
 
 .bjisa-hero .bjisa-hero-title {
   font-family: var(--font-serif);
-  font-size: 2.15rem;
+  font-size: 2.18rem;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   color: var(--ink);
   margin: 0 0 12px;
   max-width: 28ch;
@@ -977,6 +1029,95 @@ html, body {
 }
 
 /* --------------------------------------------------------------------------
+   Search Page, Archives & Pagination (Cohesive Modern Light Styling)
+   -------------------------------------------------------------------------- */
+.page_search .search_input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 16px 0 20px;
+}
+
+.page_search .search_input input[type="text"],
+.page_search input[type="text"] {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.page_search .search_advanced {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+
+.page_search .submit button,
+.obj_issue_toc .galleys_links .obj_galley_link {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: var(--indigo);
+  color: #ffffff;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.page_search .submit button:hover,
+.obj_issue_toc .galleys_links .obj_galley_link:hover {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.cmp_pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 0.88rem;
+}
+
+.cmp_pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cmp_pagination a:hover {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.cmp_notification {
+  background: var(--indigo-soft);
+  border: 1px solid var(--indigo-border);
+  border-left: 4px solid var(--indigo);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------------------------
    Footer — Exact Flush 1160px White Architectural Footer
    -------------------------------------------------------------------------- */
 .pkp_structure_footer_wrapper {
@@ -1076,34 +1217,47 @@ html, body {
   .bjisa-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .pkp_structure_content.bjisa_main_shell.has_sidebar {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 820px) {
+  .bjisa_header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
+  }
   .bjisa_header_top_inner {
-    padding-top: 12px;
-    padding-bottom: 12px;
-    gap: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 10px;
   }
   .bjisa_logo_mark {
     width: 44px;
     height: 44px;
   }
   .bjisa_brand_title {
-    font-size: 1rem;
+    font-size: 0.98rem;
+    line-height: 1.2;
   }
   .bjisa_brand_sub {
-    font-size: 0.64rem;
+    font-size: 0.63rem;
+    letter-spacing: 0.04em;
   }
   .bjisa_user_nav {
     display: none;
   }
   .bjisa_mobile_toggle {
     display: inline-flex;
-    align-items: center;
   }
   .bjisa_nav_bar {
     display: none;
     background: var(--surface);
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    border-top: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
   }
   .bjisa_nav_bar.is-open {
     display: block;
@@ -1111,37 +1265,134 @@ html, body {
   .bjisa_nav_bar_inner {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
     padding-top: 8px;
-    padding-bottom: 12px;
+    padding-bottom: 16px;
   }
   .bjisa_primary_nav {
     flex-direction: column;
     align-items: stretch;
+    gap: 0;
   }
   .bjisa_primary_nav > li > a {
     width: 100%;
     height: auto;
+    min-height: 44px;
     padding: 10px 8px;
     border-bottom: 1px solid var(--border);
+  }
+  .bjisa_primary_nav > li > a[aria-haspopup] {
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: 0;
+    padding-bottom: 4px;
+  }
+  .bjisa_primary_nav > li > a[aria-haspopup]::after {
+    display: none;
   }
   .bjisa_primary_nav ul {
     position: static;
     display: block;
     box-shadow: none;
     border: 0;
-    padding: 0 0 6px 14px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 0 0 8px 12px;
+  }
+  .bjisa_primary_nav ul a {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+  }
+  .bjisa_search_link {
+    justify-content: center;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    color: var(--ink-secondary);
+  }
+  /* Mobile Account Actions (Login / Register / Dashboard / Logout) */
+  .bjisa_mobile_account {
+    display: block;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .bjisa_mobile_user_nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .bjisa_mobile_user_nav > li {
+    margin: 0;
+  }
+  .bjisa_mobile_user_nav > li > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ink-secondary);
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+  }
+  .bjisa_mobile_user_nav > li > a[href*="/register"] {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #ffffff;
+  }
+  .bjisa_mobile_user_nav ul {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0 0 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bjisa_mobile_user_nav ul a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  /* Prevent iOS Safari forced zoom when tapping inputs */
+  .cmp_form input[type="text"],
+  .cmp_form input[type="email"],
+  .cmp_form input[type="password"],
+  .cmp_form select,
+  .cmp_form textarea,
+  .page_search input[type="text"] {
+    font-size: 16px;
+  }
+  .bjisa-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .pkp_structure_content.bjisa_main_shell {
     padding: 14px 12px 32px;
   }
   .pkp_structure_content.bjisa_main_shell .pkp_structure_main.bjisa_main_card {
     padding: 22px 18px;
+    border-radius: var(--radius);
   }
   .bjisa-hero {
-    padding: 26px 22px;
+    padding: 24px 20px;
+    margin-bottom: 26px;
   }
   .bjisa-hero .bjisa-hero-title {
-    font-size: 1.55rem;
+    font-size: 1.52rem;
   }
   .bjisa-grid,
   .bjisa-grid-3,
@@ -1152,7 +1403,43 @@ html, body {
   }
   .page_login .cmp_form,
   .page_register .cmp_form {
-    padding: 24px 20px;
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bjisa_container {
+    padding: 0 14px;
+  }
+  .bjisa_brand_sub {
+    display: none;
+  }
+  .bjisa_brand_title {
+    font-size: 0.9rem;
+  }
+  .bjisa-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bjisa-cta-row .bjisa-btn {
+    width: 100%;
+  }
+  .bjisa-footer-brand {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .bjisa-footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
   }
 }
 
