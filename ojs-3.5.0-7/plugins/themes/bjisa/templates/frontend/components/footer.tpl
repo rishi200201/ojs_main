@@ -24,6 +24,9 @@
 				{$pageFooter}
 			</div>
 		{/if}
+		<div class="bjisa-footer-credit">
+			Developed by <strong>Rishi</strong>
+		</div>
 	</div>
 </div>
 
