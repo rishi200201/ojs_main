@@ -280,7 +280,7 @@ HTML;
         $context->setData('publicationFee', 500);
         $context->setData('currency', 'USD');
         $context->setData('keywords', 'request');
-        $context->setData('citations', 'request');
+        $context->setData('citations', 0);
         $context->setData('defaultReviewMode', 2);
         $context->setData('enableAnnouncements', true);
         $context->setData('disableUserReg', false);
